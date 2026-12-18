@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/syspilot_try Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Quality@Crew1<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-18<br>
 **Assigned crew:** Crew1<br>
@@ -38,7 +38,7 @@
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
 | **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | checked @ 0a23b9ea206a5c2726c3d1314ab19129b659f4ff |
-| **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | done @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
+| **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | checked @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | open |
 | **Implementation** | Developer | Code/templates realize the specification. | Quality | open |
 | **User Documentation** | Technical Writer | Affected guides and available documentation links are coherent, reviewed, and build cleanly. | Quality | open |
