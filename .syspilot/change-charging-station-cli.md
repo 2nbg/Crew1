@@ -49,8 +49,14 @@
 
 Impact query: not runnable. The `syspilot.impact-python` skill and its script are not installed in this repository or the Actor environment, and the specification graph held no Needs before this Change (strict build baseline passed with zero Needs), so no existing ID can be reported. Quality decides whether this gap blocks the check.
 
-| Artifact or Need | Disposition | Rationale | Commit | or Need | Disposition | Rationale | Commit |
+| Artifact or Need | Disposition | Rationale | Commit |
 |---|---|---|---|
+| `ROOT_SYSPILOT_TRY`, `US_STATION_STATUS_CLI` | added | First graph anchor and story for the CLI. | 5915fea82474518895d9fc309bd7d050643c5d41 |
+| `REQ_CLI_STATUS_REPORT`, `REQ_CLI_IDENTIFIER`, `REQ_CLI_CREDENTIALS`, `REQ_CLI_ERRORS` | added | One observable obligation per scope item. | 5915fea82474518895d9fc309bd7d050643c5d41 |
+| `DES_STATION_LOOKUP`, `DES_STATUS_OUTPUT`, `DES_FAILURE_MAPPING` | added | Detail where behavior is not obvious from the requirement. | 5915fea82474518895d9fc309bd7d050643c5d41 |
+| `AC_STATUS_SHOWN`, `AC_FAILURE_EXPLAINED`, `VC_CLI_*` (4) | added | Validation and verification coverage required by the ontology. | 5915fea82474518895d9fc309bd7d050643c5d41 |
+| `docs/index.md` | changed | Toctree entry for `docs/specification/charging-station-cli.md`. | 5915fea82474518895d9fc309bd7d050643c5d41 |
+| User documentation surface (`doc` Need) | open for Technical Writer | Not specified here; it includes the requirements when written. | n/a |
 
 ### Architecture Decision Records (ADR)
 
