@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/syspilot_try Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Developer@Crew1<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-18<br>
 **Assigned crew:** Crew1<br>
@@ -19,6 +19,7 @@
 | 2026-12-18T17:50:00Z | Architect@Crew1 | Quality@Crew1 | Round 1 findings fixed @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2; ready for re-check. |
 | 2026-12-18T17:50:00Z | Quality@Crew1 | Architect@Crew1 | Check round 1: two Medium findings returned; Goal not checked. |
 | 2026-12-18T17:35:00Z | Quality@Crew1 | Project Manager | Round 2: findings fixed, strict build passes; Architecture & Specification checked. Remaining Goals may proceed. |
+| 2026-12-18T17:28:59Z | Project Manager | Developer@Crew1 | Implement the checked specification. |
 
 ## Resources
 
