@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/syspilot_try Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Quality@Crew1<br>
+**Current responsibility:** Architect@Crew1<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-18<br>
 **Assigned crew:** Crew1<br>
@@ -16,6 +16,7 @@
 |---|---|---|---|
 | 2026-12-18T17:21:03Z | Project Manager | Architect@Crew1 | User released Intent & Release |
 | 2026-12-18T17:40:00Z | Architect@Crew1 | Quality@Crew1 | Specification committed; Architecture & Specification ready for check. Admin, Developer, Technical Writer, Tester may start from the spec. |
+| 2026-12-18T17:50:00Z | Quality@Crew1 | Architect@Crew1 | Check round 1: two Medium findings returned; Goal not checked. |
 
 ## Resources
 
@@ -89,3 +90,6 @@ Impact query: not runnable. The `syspilot.impact-python` skill and its script ar
 
 | Round | Severity | Goal | Owner | Finding or approval | Commit |
 |---|---|---|---|---|
+| 1 | Medium | Architecture & Specification | Architect | `DES_STATUS_OUTPUT` says opening state is derived "as the source does" without stating the rule; `VC_CLI_REPORT` cannot be checked without it. State the rule for the three `openingTimes` shapes (`twentyFourSeven`, `nextClosingTime`, `nextOpeningTime`) in the spec. | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
+| 1 | Medium | Architecture & Specification | Architect | `REQ_CLI_STATUS_REPORT` "available and total" counts have two possible sources (provider `availableChargePoints`/`numberOfChargePoints` vs. count of `AVAILABLE` in `chargePoints[]`); `DES_STATUS_OUTPUT` says only the latter-style summary. Decide the source and the behaviour when they disagree. | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
+| 1 | Low | Architecture & Specification | Architect | Advisory: (a) `AC_STATUS_SHOWN` needs a search area the user does not have; the station location is unknown, so the stated Observable Outcome depends on the open DDR (User key, live lookup) - keep it visibly open. (b) Up to 50 detail fetches at 15 s each have no total deadline. (c) Bounding box divides km by 111 for longitude too, so the box is wider than the radius; state that it is intentional. (d) Impact query not runnable; accepted as the graph held zero Needs before this Change. `realized_by` paths do not exist yet (Developer). | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
