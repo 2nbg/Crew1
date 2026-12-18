@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/syspilot_try Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Developer@Crew1<br>
+**Current responsibility:** Quality@Crew1<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-18<br>
 **Assigned crew:** Crew1<br>
@@ -20,6 +20,7 @@
 | 2026-12-18T17:50:00Z | Quality@Crew1 | Architect@Crew1 | Check round 1: two Medium findings returned; Goal not checked. |
 | 2026-12-18T17:35:00Z | Quality@Crew1 | Project Manager | Round 2: findings fixed, strict build passes; Architecture & Specification checked. Remaining Goals may proceed. |
 | 2026-12-18T17:28:59Z | Project Manager | Developer@Crew1 | Implement the checked specification. |
+| 2026-12-18T18:40:00Z | Developer@Crew1 | Quality@Crew1 | Implementation done; ready for check. Live API behaviour unverified (no key). |
 
 ## Resources
 
@@ -41,7 +42,7 @@
 | **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | checked @ 0a23b9ea206a5c2726c3d1314ab19129b659f4ff |
 | **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | checked @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | open |
-| **Implementation** | Developer | Code/templates realize the specification. | Quality | open |
+| **Implementation** | Developer | Code/templates realize the specification. | Quality | done @ SHA |
 | **User Documentation** | Technical Writer | Affected guides and available documentation links are coherent, reviewed, and build cleanly. | Quality | open |
 | **Acceptance Testing** | Tester | Domain checks, adversarial unautomated-behavior walkthroughs, and one full-suite gate prove the outcome. | Quality | open |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | open |
@@ -88,6 +89,10 @@ Impact query: not runnable. The `syspilot.impact-python` skill and its script ar
 
 | Owner | Command, walkthrough, or review | Outcome | Commit |
 |---|---|---|---|
+| Developer | `PYTHONPATH=src python3 -m unittest discover -s tests -v` (Python 3.9, stdlib only; 11 tests for VC_CLI_*) | 11 passed | SHA |
+| Developer | `python3 -m enbw_status` without key / EVSE ID without `--near` / no argument | exit 3 / 4 / 2, one stderr line each, empty stdout | SHA |
+| Developer | Strict Sphinx build | not run: sphinx not installed in this environment | n/a |
+| Developer | Live API lookup of `DE*811*E179D02F2` | not run: no authorized key; DDR open point stays open (User supplies key) | n/a |
 
 ### Findings & Final Approval
 
