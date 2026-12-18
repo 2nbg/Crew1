@@ -1,10 +1,10 @@
 # Tool Development Admin Setup
 
-**Status:** active<br>
+**Status:** blocked<br>
 **Definitions:** inline below<br>
 **Contract owner:** Admin<br>
 **Current responsibility:** Admin<br>
-**Current blocker:** none<br>
+**Current blocker:** documentation dependency compatibility plan awaits User approval<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
 
@@ -129,7 +129,7 @@ and Crew1 to Project Manager.
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
 | **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | done @ 7cb86b4858692fe793472cfe07e9d093635f4735 |
-| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | checked @ f607f692add1de758fdd7dfe9aa49a06987b1781 |
+| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | reopened |
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | open |
@@ -153,7 +153,7 @@ and Actor creation tools are now available.
 
 Project name confirmed by the User: `syspilot_try`.
 
-Revised consolidated plan approved at `f607f692add1de758fdd7dfe9aa49a06987b1781` (previous version approved at `12666971e3f8130566657811fce7dc5eae01db57`):
+Revised consolidated plan (previous versions approved at `f607f692add1de758fdd7dfe9aa49a06987b1781` and `12666971e3f8130566657811fce7dc5eae01db57`):
 
 - Source: `v0.13.0` at `28fe097b15cfb40fc6d00ea75d33d77427ec427f`; the source checkout is clean and its tag resolves to that commit.
 - Branches: no remote or trunk exists. Create release `main` at the initial commit `8381498b9fc9280007db023fa49648df368d4afd` (which already contains the two Setup records); create `development` from `main`, merge Setup into `development`, and leave `main` untouched thereafter. Keep `setup/syspilot-v0.13.0` for recovery.
@@ -163,9 +163,10 @@ Revised consolidated plan approved at `f607f692add1de758fdd7dfe9aa49a06987b1781`
 - Tools: `/usr/bin/python3` is Python 3.9.6; `uv`, Sphinx and Sphinx-Needs were not found. Python 3.13+, `uv` and Sphinx-Needs 4.1.0+ are required. Homebrew proposed building 18 dependencies from source, including LLVM and Rust; Admin stopped it during downloads, before any formula was reported installed. Replace that approach with `/usr/bin/python3 -m venv /Users/norman/.local/share/syspilot/tools/uv`, then install the downloaded PyPI `uv` 0.14.0 arm64 wheel into that isolated environment. Its SHA-256 `facb765f1064d5831935155ff350e181a691aeb57671edac3df03e4fc19c43ee` matches PyPI. Use its absolute `bin/uv` to download Python 3.13 into its user-managed Python directory and provision the root `.venv` and `syspilot.worktrees/Crew1/.venv` from the pinned profile's `docs/requirements.txt`, including Sphinx-Needs. Verify exact paths and versions in fresh processes. This downloads packages and changes the named user tool directory and uv cache, not the Homebrew prefix.
 - Create root Project Manager and Research, and Architect, Admin, Developer, Technical Writer, Tester and Quality in `Crew1`, via Jarvis with rendered profile seeds and without initial messages. Retain the existing root Admin and its model; replace its temporary context with the profile seed after the role card exists. Declare `Crew1`, `main`, `development`, and `release-slot` resources. Actor registration does not establish a live session working directory. Jarvis may open chats according to `jarvis.actors.openSessionOnCreate`; that setting is not changed and its effective value is not observable here.
 - Verify source and output integrity, Actor registration and worktree boundaries, project preservation and a zero-warning strict Sphinx build with `.venv/bin/sphinx-build -b html -W --keep-going docs docs/_build/html`; commit, merge, verify the committed license, synchronize detached Crew1 to the integrated commit and run the same strict build there. Record readiness, transfer responsibility and send the specified Project Manager handoff; await its ACK.
-- Installation script: session file `files/install_tool_dev.py`, SHA-256 `a0c48193f80558f565fc902ed29c5867dffe1753b0fff9e6a7f16c50fb4e828f`. Its original `--dry-run` found only creates and the additive `.gitignore` integration; the repeat after installation retained every declared file without collisions or ignored required outputs. Both use the same file-operation path as execution. Actor creation, resources, branches, environment provisioning and verification are separate declared tool operations.
+- Installation script: session file `files/install_tool_dev.py`, SHA-256 `8f55ed187a2fadfa49ff876bb20ee2be29a34a8375207e385e1489d0ee5112f1`. The revised `--dry-run` retains the installed files and proposes only the `docs/requirements.txt` compatibility integration; no other collision or ignored required output was found. Dry run and execution use the same file-operation path. Actor creation, resources, branches, environment provisioning and verification are separate declared tool operations.
 - Authorization requested: execute the above plan, including downloads, the additive ignore edit, repository commits and merge, Actor and resource creation, Crew1 synchronization and handoff. Any material change requires a revised committed plan and renewed approval.
 - Progress under the previous approval: profile files and the additive ignore edit were installed but not yet committed; the two branches, eight new Actors, detached Crew1 and four resources were created. Their preservation and verification remain subject to the gates below.
+- Compatibility revision requiring approval: the profile requirements' unrestricted Sphinx-Needs selected 9.4.0, which emits three ontology deprecation warnings and fails the required strict build. Installing 4.2.0 with Sphinx 8.2.3 yields a zero-warning root build. Change the installed `docs/requirements.txt` line from `sphinx-needs>=4.1.0` to `sphinx-needs>=4.1.0,<5` so future environments reproduce the compatible major version; all other profile requirements remain unchanged. Both existing environments already use Sphinx-Needs 4.2.0.
 
 ### Project Installation
 
