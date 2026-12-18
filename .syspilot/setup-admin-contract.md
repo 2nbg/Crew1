@@ -1,10 +1,10 @@
 # Tool Development Admin Setup
 
-**Status:** active<br>
+**Status:** blocked<br>
 **Definitions:** inline below<br>
 **Contract owner:** Admin<br>
 **Current responsibility:** Admin<br>
-**Current blocker:** none<br>
+**Current blocker:** revised toolchain plan awaits User approval<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
 
@@ -129,7 +129,7 @@ and Crew1 to Project Manager.
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
 | **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | done @ 7cb86b4858692fe793472cfe07e9d093635f4735 |
-| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | checked @ 12666971e3f8130566657811fce7dc5eae01db57 |
+| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | reopened |
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | open |
@@ -153,18 +153,19 @@ and Actor creation tools are now available.
 
 Project name confirmed by the User: `syspilot_try`.
 
-Consolidated plan approved by the User at `12666971e3f8130566657811fce7dc5eae01db57`:
+Revised consolidated plan (previous version approved at `12666971e3f8130566657811fce7dc5eae01db57`):
 
 - Source: `v0.13.0` at `28fe097b15cfb40fc6d00ea75d33d77427ec427f`; the source checkout is clean and its tag resolves to that commit.
 - Branches: no remote or trunk exists. Create release `main` at the initial commit `8381498b9fc9280007db023fa49648df368d4afd` (which already contains the two Setup records); create `development` from `main`, merge Setup into `development`, and leave `main` untouched thereafter. Keep `setup/syspilot-v0.13.0` for recovery.
 - Install all five profile Contracts: `contract-documents.md`, `change.md`, `release.md`, `process-change.md`, and `model-considerations.md`; eight role cards, generated registries, profile instructions and six profile skills. Bind branch placeholders only in Change and Release.
 - Create the profile ontology at `docs/syspilot_try Ontology/`, neutral Sphinx documentation, and the profile guidelines at `docs/coding-guidelines.md`. No existing documentation or ontology was found. Install the pinned Core `LICENSE` under `.syspilot/`; the source has no `NOTICE`.
 - Preserve Jarvis's existing ignored instruction and skill files, Admin metadata and generated agent file. Add `.jarvis/actors/`, `.github/agents/`, `.syspilot/stats/`, `.venv/` and `docs/_build/` to the existing `.gitignore`; create ignored `.syspilot/stats/`. No other occupied output collision was found and required outputs are not currently ignored. Existing untracked files are Jarvis bootstrap side effects and `.gitignore`; none will be discarded.
-- Tools: `/usr/bin/python3` is Python 3.9.6; `uv`, Sphinx and Sphinx-Needs were not found. Python 3.13+, `uv` and Sphinx-Needs 4.1.0+ are required. Install `uv` using Homebrew `/usr/local/bin/brew` into its `/usr/local` prefix; use `uv` to download Python 3.13 into its user-managed Python directory and provision the root `.venv` and `syspilot.worktrees/Crew1/.venv` from the pinned profile's `docs/requirements.txt`, including Sphinx-Needs. Verify exact paths and versions in fresh processes. This downloads packages and modifies the shared Homebrew prefix and user uv cache.
+- Tools: `/usr/bin/python3` is Python 3.9.6; `uv`, Sphinx and Sphinx-Needs were not found. Python 3.13+, `uv` and Sphinx-Needs 4.1.0+ are required. Homebrew proposed building 18 dependencies from source, including LLVM and Rust; Admin stopped it during downloads, before any formula was reported installed. Replace that approach with `/usr/bin/python3 -m venv /Users/norman/.local/share/syspilot/tools/uv`, then install the downloaded PyPI `uv` 0.14.0 arm64 wheel into that isolated environment. Its SHA-256 `facb765f1064d5831935155ff350e181a691aeb57671edac3df03e4fc19c43ee` matches PyPI. Use its absolute `bin/uv` to download Python 3.13 into its user-managed Python directory and provision the root `.venv` and `syspilot.worktrees/Crew1/.venv` from the pinned profile's `docs/requirements.txt`, including Sphinx-Needs. Verify exact paths and versions in fresh processes. This downloads packages and changes the named user tool directory and uv cache, not the Homebrew prefix.
 - Create root Project Manager and Research, and Architect, Admin, Developer, Technical Writer, Tester and Quality in `Crew1`, via Jarvis with rendered profile seeds and without initial messages. Retain the existing root Admin and its model; replace its temporary context with the profile seed after the role card exists. Declare `Crew1`, `main`, `development`, and `release-slot` resources. Actor registration does not establish a live session working directory. Jarvis may open chats according to `jarvis.actors.openSessionOnCreate`; that setting is not changed and its effective value is not observable here.
 - Verify source and output integrity, Actor registration and worktree boundaries, project preservation and a zero-warning strict Sphinx build with `.venv/bin/sphinx-build -b html -W --keep-going docs docs/_build/html`; commit, merge, verify the committed license, synchronize detached Crew1 to the integrated commit and run the same strict build there. Record readiness, transfer responsibility and send the specified Project Manager handoff; await its ACK.
-- Installation script: session file `files/install_tool_dev.py`, SHA-256 `a0c48193f80558f565fc902ed29c5867dffe1753b0fff9e6a7f16c50fb4e828f`. Its `--dry-run` completed successfully using the same file-operation path as execution: all declared outputs are creates except the additive `.gitignore` integration; no collisions or ignored required outputs were found. Actor creation, resources, branches, environment provisioning and verification are separate declared tool operations.
+- Installation script: session file `files/install_tool_dev.py`, SHA-256 `a0c48193f80558f565fc902ed29c5867dffe1753b0fff9e6a7f16c50fb4e828f`. Its original `--dry-run` found only creates and the additive `.gitignore` integration; the repeat after installation retained every declared file without collisions or ignored required outputs. Both use the same file-operation path as execution. Actor creation, resources, branches, environment provisioning and verification are separate declared tool operations.
 - Authorization requested: execute the above plan, including downloads, the additive ignore edit, repository commits and merge, Actor and resource creation, Crew1 synchronization and handoff. Any material change requires a revised committed plan and renewed approval.
+- Progress under the previous approval: profile files and the additive ignore edit were installed but not yet committed; the two branches, eight new Actors, detached Crew1 and four resources were created. Their preservation and verification remain subject to the gates below.
 
 ### Project Installation
 
