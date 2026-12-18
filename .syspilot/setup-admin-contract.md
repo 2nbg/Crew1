@@ -208,4 +208,20 @@ styles resolved them without suppressing warnings.
 
 ### Integration & Crew1 Sync
 
+`development` was fast-forwarded to verified Setup commit
+`580fbd28706fa47fb82098b71e986606fe2b937c`; `main` remains at
+`8381498b9fc9280007db023fa49648df368d4afd`. The committed `.syspilot/LICENSE`
+SHA-256 is `49d3266662eb78d1f8a4823005dc8d8d83777d54dc1877c4984468e8a7e8607d`,
+matching the pinned Core license. Crew1 was synchronized detached to
+`580fbd28706fa47fb82098b71e986606fe2b937c`; its
+`.venv/bin/sphinx-build -b html -W --keep-going docs docs/_build/html`
+succeeded with **0 warnings**, and its tracked worktree is clean.
+
 ### Handoff Readiness
+
+The `tool-dev` installation is verified on `development`, with release branch
+`main` unchanged and Crew1 synchronized. Five Contracts are installed:
+`contract-documents`, `change`, `release`, `process-change`, and
+`model-considerations`. The selected profile ontology is
+`docs/syspilot_try Ontology/ontology.toml`. Project Manager should explain
+the ontology's artifact types and review their fit with the User.
