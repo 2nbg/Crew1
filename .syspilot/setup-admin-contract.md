@@ -170,7 +170,31 @@ Revised consolidated plan approved at `b7a5f1cbce2b01ef03ba578da10583f02f6835bd`
 
 ### Project Installation
 
+Installed all eight role cards, the five selected Contracts, their registries,
+the profile ontology and instructions, six profile skills, guidelines, neutral
+documentation and Core license. The installer verified its declared byte
+inventory; the only approved source deviation is the Sphinx-Needs version cap.
+The existing Jarvis-managed files were retained and `.gitignore` was extended.
+
 ### Actors, Crew & Resources
+
+Jarvis created root `Project Manager` and `Research`, and `Architect@Crew1`,
+`Admin@Crew1`, `Developer@Crew1`, `Technical Writer@Crew1`, `Tester@Crew1`
+and `Quality@Crew1`; root `Admin` was retained and its temporary context
+replaced with the rendered seed. Each new Actor's metadata and context match
+its rendered seed; all nine metadata directories are in the main Git worktree
+and ignored. Jarvis lists all nine addresses. `Crew1` is independently
+registered as a detached worktree at `/Users/norman/dev/syspilot.worktrees/Crew1`.
+Resources `Crew1`, `main`, `development`, and `release-slot` were declared.
+These observations do not establish live Actor session working directories.
+
+The root and Crew1 environments respectively use
+`/Users/norman/dev/syspilot/.venv/bin/python` and
+`/Users/norman/dev/syspilot.worktrees/Crew1/.venv/bin/python`, both Python
+3.13.18, Sphinx 8.2.3 and Sphinx-Needs 4.2.0. The installed uv executable is
+`/Users/norman/.local/share/syspilot/tools/uv/bin/uv`, version 0.14.0.
+Both environments were provisioned from `docs/requirements.txt`, with the
+approved Sphinx-Needs compatibility cap.
 
 ### Verification & Baseline
 
