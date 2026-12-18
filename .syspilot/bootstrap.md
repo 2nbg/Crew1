@@ -23,7 +23,7 @@ Profiles conform to the package interface in
 |---|---|---|
 | **Git Workspace** | Git is available; new repositories start on `main`. The User approves initialization of existing non-Git project files and, before committing changes, continuation with an existing `.syspilot/project.toml`. Uncommitted project changes, respecting `.gitignore`, are committed separately before Setup records. | done |
 | **Setup Branch** | The current branch is `setup/syspilot-v0.13.0`. | done |
-| **Jarvis Core and Jarvis Flow Installation** | `enthali.jarvis-core >= 0.42.0` and `enthali.jarvis-flow` are available in this VS Code profile; this session can list models and create Actors. | open |
+| **Jarvis Core and Jarvis Flow Installation** | `enthali.jarvis-core >= 0.42.0` and `enthali.jarvis-flow` are available in this VS Code profile; this session can list models and create Actors. | done |
 | **User Selects Flight Profile** | The User selected `tool-dev` (Tool Development). | done |
 | **Admin Setup Contract** | The selected profile's `entry` is committed as `.syspilot/setup-admin-contract.md` on the Setup branch. | done |
 | **Admin Handoff** | The handover and Setup Decision Records are committed. A new Admin is created through Jarvis with a listed Terra or Sonnet model and the initial prompt; for an approved existing Admin, the User receives that prompt. The creation path and model, manual handoff, or blocker are reported. | open |
