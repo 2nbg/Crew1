@@ -25,7 +25,7 @@ Profiles conform to the package interface in
 | **Setup Branch** | The current branch is `setup/syspilot-v0.13.0`. | done |
 | **Jarvis Core and Jarvis Flow Installation** | `enthali.jarvis-core >= 0.42.0` and `enthali.jarvis-flow` are available in this VS Code profile; this session can list models and create Actors. | open |
 | **User Selects Flight Profile** | The User selected `tool-dev` (Tool Development). | done |
-| **Admin Setup Contract** | The selected profile's `entry` is committed as `.syspilot/setup-admin-contract.md` on the Setup branch. | open |
+| **Admin Setup Contract** | The selected profile's `entry` is committed as `.syspilot/setup-admin-contract.md` on the Setup branch. | done |
 | **Admin Handoff** | The handover and Setup Decision Records are committed. A new Admin is created through Jarvis with a listed Terra or Sonnet model and the initial prompt; for an approved existing Admin, the User receives that prompt. The creation path and model, manual handoff, or blocker are reported. | open |
 
 ## Handover log
@@ -39,7 +39,7 @@ Profiles conform to the package interface in
 Use the User's language, or English if ambiguous, preserving paths and names.
 
 > In `<project-root>`, verify the handover in `.syspilot/bootstrap.md` at
-> `<handover-commit>`, then execute `.syspilot/setup-admin-contract.md`.
+> `8381498b9fc9280007db023fa49648df368d4afd`, then execute `.syspilot/setup-admin-contract.md`.
 
 ## Setup Decision Records
 
