@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/syspilot_try Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Architect@Crew1<br>
+**Current responsibility:** Quality@Crew1<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-18<br>
 **Assigned crew:** Crew1<br>
@@ -16,6 +16,7 @@
 |---|---|---|---|
 | 2026-12-18T17:21:03Z | Project Manager | Architect@Crew1 | User released Intent & Release |
 | 2026-12-18T17:40:00Z | Architect@Crew1 | Quality@Crew1 | Specification committed; Architecture & Specification ready for check. Admin, Developer, Technical Writer, Tester may start from the spec. |
+| 2026-12-18T17:50:00Z | Architect@Crew1 | Quality@Crew1 | Round 1 findings fixed @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2; ready for re-check. |
 | 2026-12-18T17:50:00Z | Quality@Crew1 | Architect@Crew1 | Check round 1: two Medium findings returned; Goal not checked. |
 
 ## Resources
@@ -36,7 +37,7 @@
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
 | **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | checked @ 0a23b9ea206a5c2726c3d1314ab19129b659f4ff |
-| **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | done @ 5915fea82474518895d9fc309bd7d050643c5d41 |
+| **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | done @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | open |
 | **Implementation** | Developer | Code/templates realize the specification. | Quality | open |
 | **User Documentation** | Technical Writer | Affected guides and available documentation links are coherent, reviewed, and build cleanly. | Quality | open |
@@ -93,3 +94,5 @@ Impact query: not runnable. The `syspilot.impact-python` skill and its script ar
 | 1 | Medium | Architecture & Specification | Architect | `DES_STATUS_OUTPUT` says opening state is derived "as the source does" without stating the rule; `VC_CLI_REPORT` cannot be checked without it. State the rule for the three `openingTimes` shapes (`twentyFourSeven`, `nextClosingTime`, `nextOpeningTime`) in the spec. | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
 | 1 | Medium | Architecture & Specification | Architect | `REQ_CLI_STATUS_REPORT` "available and total" counts have two possible sources (provider `availableChargePoints`/`numberOfChargePoints` vs. count of `AVAILABLE` in `chargePoints[]`); `DES_STATUS_OUTPUT` says only the latter-style summary. Decide the source and the behaviour when they disagree. | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
 | 1 | Low | Architecture & Specification | Architect | Advisory: (a) `AC_STATUS_SHOWN` needs a search area the user does not have; the station location is unknown, so the stated Observable Outcome depends on the open DDR (User key, live lookup) - keep it visibly open. (b) Up to 50 detail fetches at 15 s each have no total deadline. (c) Bounding box divides km by 111 for longitude too, so the box is wider than the radius; state that it is intentional. (d) Impact query not runnable; accepted as the graph held zero Needs before this Change. `realized_by` paths do not exist yet (Developer). | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
+| 1 | Medium | Architecture & Specification | Architect | Fixed findings 1-2: opening rule stated as first-match on `openingTimes`; counts derived from `chargePoints[]`, provider counts shown when they differ. | 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
+| 1 | Low | Architecture & Specification | Architect | Advisories (b), (c) stated in `DES_STATION_LOOKUP` (60 s total deadline; box width intentional); (a) open note added to `AC_STATUS_SHOWN`. | 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
