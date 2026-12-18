@@ -140,6 +140,15 @@ and Crew1 to Project Manager.
 
 ### Continuation acknowledgement
 
+Admin refreshed its context and read the pinned Tool Development Admin role
+card. The Bootstrap record has one Initiator-to-Admin handover; its decision
+records identify `tool-dev`, `v0.13.0` and commit
+`28fe097b15cfb40fc6d00ea75d33d77427ec427f`. The installed contract matches
+the selected profile entry (Git blob `ee1db6ea39e6a131bffee32847e8349837f80d99`).
+The requested handover commit is an ancestor of the current Setup branch;
+the User confirmed the current Bootstrap record governs. Jarvis model listing
+and Actor creation tools are now available.
+
 ### Setup Plan
 
 ### Project Installation
