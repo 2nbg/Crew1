@@ -6,5 +6,6 @@
 syspilot_try Actors/index
 syspilot_try Contracts/index
 syspilot_try Ontology/ontology
+specification/charging-station-cli
 coding-guidelines
 ```
