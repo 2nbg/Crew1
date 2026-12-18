@@ -39,7 +39,7 @@ Profiles conform to the package interface in
 Use the User's language, or English if ambiguous, preserving paths and names.
 
 > In `<project-root>`, verify the handover in `.syspilot/bootstrap.md` at
-> `8381498b9fc9280007db023fa49648df368d4afd`, then execute `.syspilot/setup-admin-contract.md`.
+> `7ee12342dda4a9455b063a22f007425ffffa9114`, then execute `.syspilot/setup-admin-contract.md`.
 
 ## Setup Decision Records
 
