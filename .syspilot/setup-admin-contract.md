@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** inline below<br>
 **Contract owner:** Admin<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
@@ -118,6 +118,7 @@
 
 | Date-Time | From Actor | To Actor | Note |
 |---|---|---|---|
+| 2026-12-18T16:54:58Z | Admin | Project Manager | Verified installation and Crew1 sync ready for review |
 
 ## Intent
 
@@ -133,8 +134,8 @@ and Crew1 to Project Manager.
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | done @ 6cb7ad94b8a5a9cb1daba5c7951a71690d099913 |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | done @ 6cb7ad94b8a5a9cb1daba5c7951a71690d099913 |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | done @ 430b9ac7ad93570f28db0face3145b1604074cd7 |
-| **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | open |
-| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | open |
+| **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | done @ a30d412bf830a5795d477d25da16b1706a186fae |
+| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | done @ a30d412bf830a5795d477d25da16b1706a186fae |
 
 ## Records
 
