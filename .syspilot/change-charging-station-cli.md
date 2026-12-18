@@ -3,8 +3,8 @@
 **Status:** active<br>
 **Definitions:** `docs/syspilot_try Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
-**Current blocker:** User release of Intent & Release<br>
+**Current responsibility:** Architect@Crew1<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-18<br>
 **Assigned crew:** Crew1<br>
 **Branch:** `change/charging-station-cli`<br>
@@ -14,6 +14,7 @@
 
 | Date-Time | From Actor | To Actor | Note |
 |---|---|---|---|
+| 2026-12-18T17:21:03Z | Project Manager | Architect@Crew1 | User released Intent & Release |
 
 ## Resources
 
@@ -32,7 +33,7 @@
 
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
-| **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | done @ fa51de61b3ecd36e3e3b45bbc04e59749bc030d6 |
+| **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | checked @ 0a23b9ea206a5c2726c3d1314ab19129b659f4ff |
 | **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | open |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | open |
 | **Implementation** | Developer | Code/templates realize the specification. | Quality | open |
