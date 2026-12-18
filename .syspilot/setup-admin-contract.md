@@ -1,10 +1,10 @@
 # Tool Development Admin Setup
 
-**Status:** blocked<br>
+**Status:** active<br>
 **Definitions:** inline below<br>
 **Contract owner:** Admin<br>
 **Current responsibility:** Admin<br>
-**Current blocker:** revised toolchain plan awaits User approval<br>
+**Current blocker:** none<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
 
@@ -129,7 +129,7 @@ and Crew1 to Project Manager.
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
 | **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | done @ 7cb86b4858692fe793472cfe07e9d093635f4735 |
-| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | reopened |
+| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | checked @ f607f692add1de758fdd7dfe9aa49a06987b1781 |
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | open |
@@ -153,7 +153,7 @@ and Actor creation tools are now available.
 
 Project name confirmed by the User: `syspilot_try`.
 
-Revised consolidated plan (previous version approved at `12666971e3f8130566657811fce7dc5eae01db57`):
+Revised consolidated plan approved at `f607f692add1de758fdd7dfe9aa49a06987b1781` (previous version approved at `12666971e3f8130566657811fce7dc5eae01db57`):
 
 - Source: `v0.13.0` at `28fe097b15cfb40fc6d00ea75d33d77427ec427f`; the source checkout is clean and its tag resolves to that commit.
 - Branches: no remote or trunk exists. Create release `main` at the initial commit `8381498b9fc9280007db023fa49648df368d4afd` (which already contains the two Setup records); create `development` from `main`, merge Setup into `development`, and leave `main` untouched thereafter. Keep `setup/syspilot-v0.13.0` for recovery.
