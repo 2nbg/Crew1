@@ -18,6 +18,7 @@
 | 2026-12-18T17:40:00Z | Architect@Crew1 | Quality@Crew1 | Specification committed; Architecture & Specification ready for check. Admin, Developer, Technical Writer, Tester may start from the spec. |
 | 2026-12-18T17:50:00Z | Architect@Crew1 | Quality@Crew1 | Round 1 findings fixed @ 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2; ready for re-check. |
 | 2026-12-18T17:50:00Z | Quality@Crew1 | Architect@Crew1 | Check round 1: two Medium findings returned; Goal not checked. |
+| 2026-12-18T17:35:00Z | Quality@Crew1 | Project Manager | Round 2: findings fixed, strict build passes; Architecture & Specification checked. Remaining Goals may proceed. |
 
 ## Resources
 
@@ -96,3 +97,4 @@ Impact query: not runnable. The `syspilot.impact-python` skill and its script ar
 | 1 | Low | Architecture & Specification | Architect | Advisory: (a) `AC_STATUS_SHOWN` needs a search area the user does not have; the station location is unknown, so the stated Observable Outcome depends on the open DDR (User key, live lookup) - keep it visibly open. (b) Up to 50 detail fetches at 15 s each have no total deadline. (c) Bounding box divides km by 111 for longitude too, so the box is wider than the radius; state that it is intentional. (d) Impact query not runnable; accepted as the graph held zero Needs before this Change. `realized_by` paths do not exist yet (Developer). | c4dca06b8a8acc5bcb5d3b1bcd12145aaeacce93 |
 | 1 | Medium | Architecture & Specification | Architect | Fixed findings 1-2: opening rule stated as first-match on `openingTimes`; counts derived from `chargePoints[]`, provider counts shown when they differ. | 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
 | 1 | Low | Architecture & Specification | Architect | Advisories (b), (c) stated in `DES_STATION_LOOKUP` (60 s total deadline; box width intentional); (a) open note added to `AC_STATUS_SHOWN`. | 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
+| 2 | n/a | Architecture & Specification | Quality | Approval: Medium findings resolved at 5fb9e4a; strict build passes. Nit: `DES_STATUS_OUTPUT` has a stray capital after a semicolon ("; The summary"). | 5fb9e4aa2c9f9b6ed36b4cb72fdb962c79b597b2 |
