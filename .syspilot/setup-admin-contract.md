@@ -1,6 +1,6 @@
 # Tool Development Admin Setup
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** inline below<br>
 **Contract owner:** Admin<br>
 **Current responsibility:** Project Manager<br>
@@ -135,7 +135,7 @@ and Crew1 to Project Manager.
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | done @ 6cb7ad94b8a5a9cb1daba5c7951a71690d099913 |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | done @ 430b9ac7ad93570f28db0face3145b1604074cd7 |
 | **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | done @ a30d412bf830a5795d477d25da16b1706a186fae |
-| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | done @ a30d412bf830a5795d477d25da16b1706a186fae |
+| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | checked @ 394b92bffdb72c524bf5ea79b186d2c570f8835a |
 
 ## Records
 
@@ -226,3 +226,7 @@ The `tool-dev` installation is verified on `development`, with release branch
 `model-considerations`. The selected profile ontology is
 `docs/syspilot_try Ontology/ontology.toml`. Project Manager should explain
 the ontology's artifact types and review their fit with the User.
+
+### Project Manager ACK
+
+Context, role card and this Contract were re-read. Verified at `394b92b`: `development` is checked out and carries the transfer commit assigning Project Manager; `main` is unchanged at `8381498`; Crew1 is detached at `580fbd2`; the strict build (`-W`) on the root worktree exits 0; the tracked tree is clean. Handoff Readiness is accepted and the Contract is closed. Ontology fit review with the User is portfolio follow-up, not a Setup obligation.
