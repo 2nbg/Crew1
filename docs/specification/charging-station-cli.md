@@ -53,7 +53,7 @@ As a driver I retrieve the availability status of an EnBW charging station from 
 :implements: US_STATION_STATUS_CLI
 :realized_by: src/enbw_status/report.py
 
-For a resolved station the program shall print the station address, the number of available and total charge points, and for each charge point its `evseId` and the provider status verbatim, plus the opening state when the provider gives it. A field the provider omits shall be shown as not provided, never as a default value. The program shall not report charging-session progress.
+For a resolved station the program shall print the station address, the number of available and total charge points counted from the listed charge points (and the provider's own counts when they differ), and for each charge point its `evseId` and the provider status verbatim, plus the opening state when the provider gives it. A field the provider omits shall be shown as not provided, never as a default value. The program shall not report charging-session progress.
 ```
 
 ```{req} Accept a station number or an EVSE ID
@@ -93,7 +93,7 @@ Every failure shall end the run with a non-zero exit code and one message on sta
 
 Classify the identifier: all digits is a `stationId`; the pattern `^[A-Z]{2}\*[A-Z0-9]{3}\*E[A-Z0-9*]+$` (case-insensitive, normalised to upper case) is an EVSE ID; anything else is a usage error.
 
-A `stationId` is fetched directly. An EVSE ID needs a station: the program takes a search area, `--near LAT,LON` with `--radius-km` (default 5), builds the bounding box with 1 degree = 111 km as the source does, lists stations, fetches each candidate's detail, and selects the one whose `chargePoints[].evseId` equals the identifier. At most 50 nearest candidates are fetched, bounding the request count. No search area for an EVSE ID, or no match, is the "identifier not found" failure and the message names the `--near` and station-number alternatives.
+A `stationId` is fetched directly. An EVSE ID needs a station: the program takes a search area, `--near LAT,LON` with `--radius-km` (default 5), builds the bounding box with 1 degree = 111 km as the source does, lists stations, fetches each candidate's detail, and selects the one whose `chargePoints[].evseId` equals the identifier. At most 50 nearest candidates are fetched, bounding the request count, and the whole resolution has a 60 s deadline; exceeding it is a retrieval failure. As in the source, the box divides kilometres by 111 for longitude as well as latitude, so it is deliberately wider than the radius at German latitudes; the EVSE match, not the box, decides the result. No search area for an EVSE ID, or no match, is the "identifier not found" failure and the message names the `--near` and station-number alternatives.
 
 Open point, decided by the Developer with an authorized key: if the live API offers a direct EVSE lookup, it replaces the search area and this design is amended through a Change. The EVSE-to-station mapping for `DE*811*E179D02F2` is recorded as observed, not assumed.
 ```
@@ -104,7 +104,7 @@ Open point, decided by the Developer with an authorized key: if the live API off
 :details: REQ_CLI_STATUS_REPORT
 :realized_by: src/enbw_status/report.py
 
-Plain text, one `key: value` line per station fact, then one line per charge point `evseId  status`. The provider status string is printed unchanged; `AVAILABLE` is the only status the summary line counts as free, matching the source. Opening state is `open`, `closed` or `not provided`, derived as the source does from `openingTimes` (`twentyFourSeven`, `nextClosingTime`, `nextOpeningTime`). Output goes to standard output only on success.
+Plain text, one `key: value` line per station fact, then one line per charge point `evseId  status`. The provider status string is printed unchanged; The summary line counts charge points from `chargePoints[]`: free is the number with status `AVAILABLE` (the only status counted free), total is the list length. If the provider also gives `availableChargePoints` or `numberOfChargePoints` and either differs, an extra line `provider reported: X of Y` is printed beside the summary; a count the provider omits is not printed. Opening state is `open`, `closed` or `not provided`, by the first matching rule on `openingTimes`: `twentyFourSeven` true gives `open`; else `nextClosingTime` present gives `open`; else `nextOpeningTime` present gives `closed`; else, or when `openingTimes` is absent, `not provided`. Output goes to standard output only on success.
 ```
 
 ```{design} Failure classification and exit codes
@@ -123,7 +123,7 @@ Exit codes: 0 success, 2 usage, 3 credentials missing or rejected (HTTP 401/403)
 :status: approved
 :validates: US_STATION_STATUS_CLI
 
-Given a valid API key in `ENBW_API_KEY`, when the user runs the program for `DE*811*E179D02F2` with a search area that contains the station, then the user sees the station's availability and the status of each charge point.
+Given a valid API key in `ENBW_API_KEY`, when the user runs the program for `DE*811*E179D02F2` with a search area that contains the station, then the user sees the station's availability and the status of each charge point. Open: the station's location, hence the search area, and the live EVSE lookup are unverified until the User supplies a key (see `DES_STATION_LOOKUP`).
 ```
 
 ```{ac} Failure explained
